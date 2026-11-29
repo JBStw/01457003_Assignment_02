@@ -1,0 +1,52 @@
+# UX-design for online retailer
+遙控玩具線上商店
+以html、css、js組成的前端
+
+01457003 / 詹秉順
+
+## 功能
+- 進入網頁時，會先到主頁，按下按鈕後進入採購頁面
+- 進入商品頁面後，可以對每個商品加入購物車
+- 點擊商品照片可以顯示介紹欄位，再點擊介紹欄位後可以讓介紹欄位消失
+- 購物車的"察看清單"按鈕可以進入購物車內容，對商品進行刪除
+- 購物車內容的頁面，裡面的元素是利用js動態產生或刪除
+- 庫存為0時，按鈕自動變成"Sold Out"，且不可使用
+- 有refresh按鈕，按下去會更新商品裡面的庫存、按鈕狀態、並將現在商品所有的data存入LocalStorage
+- 商品如果有進入購物車或是從購物車移出，會呼叫refresh的函式
+
+## 注意事項
+- 如果要在items_data新增資料，要先把讀取LocalStorage的程式碼註解掉再執行，否則資料會被LocalStorage給蓋掉，資料始終寫不進去
+
+## 檔案介紹
+- 01457003_index.html  ->  元素顯示與排版
+- functional.js  ->  所用到所有函式全部寫在裡面
+- data_dealing.js  ->  管理商品與user的資料，還有LocalStorage的使用，存放有關於資料管理的所有函式
+- interative.js  ->  所有按鈕的監聽處理，大部分的功能都是寫在這裡面
+- style.css  ->  外觀
+- picture資料夾  ->  存放圖片
+
+## 版本控制 git/github
+- https://github.com/JBStw/01457003_Assignment_02/tree/main
+- ![Git 提交紀錄](./README_image/git_log.png)
+
+## Ai輔助部分與實作說明
+### 我的部分
+- 所有程式架構與框架以及靈感與想法全部是「我自己」的構思
+- 大部分程式碼的實作
+- 檢查AI協作產生內容的正確性與修正潛在的問題點
+### AI協作
+- 程式debug
+- css樣式設計與美觀(我告訴AI我的框架並讓他產生我要的排版)
+- 解釋LocalStorage的概念與用法
+- 解釋動態產生元素到html的程式框架以及注意事項
+- 解釋README的格是怎麼寫
+- 多個元素的監聽寫法，例如:
+```
+buy_single_item_btns.forEach((btn, index) => {
+  if (btn) {
+    btn.addEventListener("click", () => {
+        put_to_shopping_car(index);
+    });
+  }
+});
+```
